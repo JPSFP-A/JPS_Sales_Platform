@@ -1,0 +1,10 @@
+def rep(s, a, b):
+    assert a in s, a[:80]; return s.replace(a, b, 1)
+c = open('core.js', encoding='utf-8').read()
+c = rep(c, "let Q = [];", "const FAST = /[?&]fast/.test(location.search), FS = FAST ? 40 : 1;\nlet Q = [];")
+c = rep(c, "const e = o.ease || ease.out, delay = (o.delay || 0) * 1000;", "const e = o.ease || ease.out, delay = (o.delay || 0) * 1000 / FS; dur = dur / FS;")
+c = rep(c, "function later(sec, fn) { const id = setTimeout(fn, sec * 1000);", "function later(sec, fn) { const id = setTimeout(fn, sec * 1000 / FS);")
+open('core.js', 'w', encoding='utf-8').write(c)
+s = open('slides1.js', encoding='utf-8').read()
+s = rep(s, "<b style=\"color:#fff\">${WEST.slice(0, 3).join(', ')}</b>", "<b style=\"color:#062552\">${WEST.slice(0, 3).join(', ')}</b>")
+open('slides1.js', 'w', encoding='utf-8').write(s)

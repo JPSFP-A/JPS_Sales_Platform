@@ -1,0 +1,16 @@
+def rep(s, a, b):
+    assert a in s, a[:80]; return s.replace(a, b, 1)
+css = open('pres.css', encoding='utf-8').read()
+css += "\n.fast .rise{animation:none!important}.fast .slide{transition:none!important}.fast .hm div{transition:none!important}\n"
+open('pres.css', 'w', encoding='utf-8').write(css)
+c = open('core.js', encoding='utf-8').read()
+c = rep(c, "let Q = [];", "if (FAST) document.body.classList.add('fast');\nlet Q = [];")
+open('core.js', 'w', encoding='utf-8').write(c)
+t = open('slides2.js', encoding='utf-8').read()
+t = rep(t, "accent-color:#FFD21F", "accent-color:#009FDA")
+t = rep(t, "left:1080px;top:480px;width:660px;height:240px;font-size:21px;line-height:1.45", "left:1080px;top:480px;width:660px;height:262px;font-size:20px;line-height:1.42")
+open('slides2.js', 'w', encoding='utf-8').write(t)
+s = open('slides1.js', encoding='utf-8').read()
+s = rep(s, "`Rounding ${sg(curRound)} not shown. Total ${sg(moveTotal)}.`", "`Total ${sg(moveTotal)}${Math.abs(curRound) >= .05 ? ', rounding ' + sg(curRound) : ''}.`")
+s = rep(s, "stroke: k === 'storm' ? C.y : 'rgba(6,37,82,.18)', 'stroke-width': k === 'storm' ? 2.5 : 1.2", "stroke: k === 'storm' ? C.c : 'rgba(6,37,82,.18)', 'stroke-width': k === 'storm' ? 2.5 : 1.2")
+open('slides1.js', 'w', encoding='utf-8').write(s)
