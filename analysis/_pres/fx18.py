@@ -1,0 +1,10 @@
+def rep(s, a, b, n=1):
+    assert a in s, a[:90]; return s.replace(a, b, n)
+s = open('slides5.js', encoding='utf-8').read()
+s = rep(s, "${b.b.replace('-', ' to ')}${b.b.startsWith('Under') ? ' kWh' : ''}</td><td>${nf(b.c25, 0)}", "${b.b.replace('-', ' to ')}</td><td>${nf(b.c25, 0)}")
+s = rep(s, "x0 = 330, mx = Math.max(...main.map(b => Math.abs(b.chg)));", "x0 = 400, mx = Math.max(...main.map(b => Math.abs(b.chg)));")
+s = rep(s, "w = Math.abs(b.chg) / mx * 230; S('text', { x: 0, y: y + 40, style: 'font-size:18px;font-weight:600;fill:' + C.ink }, svg, b.b.replace('-', ' to ') + (b.b.startsWith('Under') ? ' kWh' : ''));", "w = Math.abs(b.chg) / mx * 150; S('text', { x: 0, y: y + 40, style: 'font-size:18px;font-weight:600;fill:' + C.ink }, svg, b.b.replace('-', ' to '));")
+s = rep(s, "position:absolute;left:0;top:560px;width:1060px;font-size:21px;padding:10px 18px", "position:absolute;left:0;top:610px;width:1060px;font-size:21px;padding:10px 18px")
+s = rep(s, "title: () => `Normalisation adds <em>${nf(AOP.storm)} GWh</em>, a little over half of the 265.7 GWh the storm took`", "title: () => `Normalisation adds <em>${nf(AOP.storm)} GWh</em>, over half of the storm gap`")
+open('slides5.js', 'w', encoding='utf-8').write(s)
+print('ok')

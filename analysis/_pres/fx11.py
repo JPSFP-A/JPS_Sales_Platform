@@ -1,0 +1,16 @@
+def rep(s, a, b):
+    assert a in s, a[:90]; return s.replace(a, b, 1)
+s = open('slides3.js', encoding='utf-8').read()
+i = s.index('/* solar and net billing */'); s = s[:i]
+s = rep(s, "<b>Caribbean Cement is carved out of RT50</b> because it was not hit by the storm and has been flat for three years: it is a quarter of RT50 and hides the hotel recovery if left in.", "<b>Caribbean Cement is carved out of RT50</b> because it was not hit by the storm and rose 16% in 2026: it is about a quarter of RT50 and hides the decline in the rest of the class if left in.")
+s = rep(s, "Caribbean Cement was not hit by the storm and is carved out so it does not mask the recovery.", "Caribbean Cement was not hit by the storm and is carved out so it does not mask the rest of RT50.")
+s = rep(s, "title: () => `RT10 customers are moving to <em>both ends</em> of the consumption bands`", "title: () => `RT10 is losing the middle: <em>150 to 350 kWh down ${nf(Math.abs(g(bandKwh(2026, '150>350'), bandKwh(2025, '150>350'))), 1)}%</em>, the upper bands up`")
+s = rep(s, "<b>The middle and upper bands are losing volume while the under-150 band and the zero and net-exporter groups are gaining customers.</b> That is the signature of solar and efficiency, plus premises still without consumption after the storm. The forecast carries it as load decline and bucket migration in the bridge.", "<b>The 150 to 350 band is the big loser, down 6.3% in volume and 6.5% in customers, about 12,600 customers fewer. The upper bands, 550 to 950 kWh, grew 4 to 6%, and premises billed at zero kWh are up 36%, about 18,500 more.</b> The zero group is storm-damaged or vacant premises, and it is the upside if they return. The loss in the middle is solar and efficiency. The forecast carries it as load decline and bucket migration in the bridge.")
+open('slides3.js', 'w', encoding='utf-8').write(s)
+t = open('slides4.js', encoding='utf-8').read()
+t = rep(t, "title: () => `Alcoa and hotels explain most of the commercial swing; <em>Caribbean Cement</em> did not move`", "title: () => `Hotels ${sg(D.ind.find(r => r.n.startsWith('Hotels')).y26 - D.ind.find(r => r.n.startsWith('Hotels')).y25, 0)} GWh; <em>Caribbean Cement</em> ${pc(g(ytdCb('y26'), ytdCb('y25')), 0)} against the trend`")
+t = rep(t, "Hotels are down on the storm and come back in the forecast. Caribbean Cement runs flat at about 90 GWh a year and gets no storm recovery.", "Hotels are down 49 GWh on the storm and come back in the forecast. Water supply and poultry are down too. <b>Caribbean Cement is up 11.5 GWh, 16%, in nine months</b>: it was not hit by the storm and is held flat in 2027, 109 GWh, with no recovery added.")
+t = rep(t, "so no recovery in the forecast (${f1(fy26c)} to ${f1(cf.fy27 / 1e6)} GWh).", "so no recovery in the forecast: held at ${f1(fy26c)} then ${f1(cf.fy27 / 1e6)} GWh.")
+t = rep(t, "24 active accounts against 17 a year ago.", "24 active accounts against 18 a year ago.")
+open('slides4.js', 'w', encoding='utf-8').write(t)
+print('ok')

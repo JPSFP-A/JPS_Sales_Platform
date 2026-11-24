@@ -1,0 +1,23 @@
+def rep(s, a, b):
+    assert a in s, a[:90]; return s.replace(a, b, 1)
+css = open('pres.css', encoding='utf-8').read()
+css = css.replace("max-width:1500px;position:relative;padding-left:34px", "max-width:1700px;position:relative;padding-left:34px").replace(".ttl{font-size:56px;line-height:1.06;font-weight:700;letter-spacing:-.01em;color:var(--ink);max-width:1500px}", ".ttl{font-size:56px;line-height:1.06;font-weight:700;letter-spacing:-.01em;color:var(--ink);max-width:1700px}")
+open('pres.css', 'w', encoding='utf-8').write(css)
+t = open('slides2.js', encoding='utf-8').read()
+# slide 10
+t = rep(t, "title: () => `Hotels add <em>${f1(sum(D.hotels.map(r => r.chg)))} GWh</em> in 2027 as rooms come back`", "title: () => `Hotels add <em>${f1(D.hotels_tot.chg)} GWh</em> in 2027 as rooms come back`")
+t = rep(t, "const mw = h('div', { class: 'abs', style: 'left:-20px;top:-10px' }, bd); const mp = drawMap(mw, { w: 960, fill: () => '#173a64', labels: false });", "const mw = h('div', { class: 'abs', style: 'left:-20px;top:30px' }, bd); const mp = drawMap(mw, { w: 960, fill: () => '#D5E5F2', labels: false });")
+t = rep(t, "style: 'font-size:20px;font-weight:600;fill:#062552;paint-order:stroke;stroke:rgba(3,10,24,.7);stroke-width:4px'", "style: 'font-size:20px;font-weight:700;fill:#062552;paint-order:stroke;stroke:rgba(255,255,255,.95);stroke-width:5px'")
+t = rep(t, "style: 'left:10px;top:420px;gap:22px' }, bd, `<span class=\"pill\">", "style: 'left:10px;top:470px;gap:22px' }, bd, `<span class=\"pill\">")
+t = rep(t, "{ class: 'abs row', style: 'left:0;top:490px;width:960px' }, bd);\n    [['Back by 14 Sep'", "{ class: 'abs row', style: 'left:0;top:540px;width:960px' }, bd);\n    [['Back by 14 Sep'")
+t = rep(t, "const T = sum(D.hotels.map(r => r.y26)), T7 = sum(D.hotels.map(r => r.y27)), T8 = sum(D.hotels.map(r => r.y28)); ht += `<tr class=\"tot\"><td>All hotels</td><td>${sum(D.hotels.map(r => r.n))}</td>", "const T = D.hotels_tot.y26, T7 = D.hotels_tot.y27, T8 = D.hotels_tot.y28; ht += `<tr class=\"tot\"><td>All hotels</td><td>${D.hotels_tot.n}</td>")
+t = rep(t, "<td>${sg(T7 - T)}</td><td>${f1(T8)}</td></tr></table>`;", "<td>${sg(D.hotels_tot.chg)}</td><td>${f1(T8)}</td></tr></table>`;")
+t = rep(t, "Of the ${f1(T7 - T)} GWh step,", "Of the ${f1(D.hotels_tot.chg)} GWh step,")
+# slide 12
+t = rep(t, "title: () => `Named risks <em>${MN}${nf(-sum(RISKS.map(r => r[1])), 0)} GWh</em>, upside <em>+${nf(OPPS[0][1] + OPPS[1][1], 0)} GWh</em>: small next to the run rate`", "title: () => `Risks <em>${MN}${nf(-sum(RISKS.map(r => r[1])), 0)} GWh</em>, upside <em>+${nf(OPPS[0][1] + OPPS[1][1], 0)} GWh</em>: small next to the run rate`")
+t = rep(t, "const RH = 66;", "const RH = 60;")
+t = rep(t, "left:0;top:0;width:1740px;height:600px;padding:12px 20px' }, bd); const svg = S('svg', { viewBox: `0 0 ${W - 40} 570`, width: W - 40, height: 570 }, card);", "left:0;top:0;width:1740px;height:628px;padding:12px 20px' }, bd); const svg = S('svg', { viewBox: `0 0 ${W - 40} 596`, width: W - 40, height: 596 }, card);")
+t = rep(t, "y1: 40, y2: 545, stroke: v === 0", "y1: 40, y2: 560, stroke: v === 0")
+t = rep(t, "y: 566, 'text-anchor': 'middle', style: 'font-size:16px' }, svg, v === 0", "y: 582, 'text-anchor': 'middle', style: 'font-size:16px' }, svg, v === 0")
+t = rep(t, "left:0;top:625px;width:1740px' }, bd, `<div class=\"kpi n\"", "left:0;top:645px;width:1740px' }, bd, `<div class=\"kpi n\"")
+open('slides2.js', 'w', encoding='utf-8').write(t)

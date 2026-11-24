@@ -1,0 +1,18 @@
+def rep(s, a, b):
+    assert a in s, a[:80]; return s.replace(a, b, 1)
+s = open('slides1.js', encoding='utf-8').read()
+s = rep(s, "const mw = h('div', { class: 'abs', style: 'left:-60px;top:-10px' }, bd); const vb = [-330, -10, 1290, 640];\n    const mp = drawMap(mw, { w: 1140, vb, fill: () => '#1a3f6c', labels: true, lsz: 15 });",
+        "const pn = h('div', { class: 'abs', style: 'left:0;top:0;width:1040px;height:600px;border-radius:22px;overflow:hidden;background:radial-gradient(900px 500px at 55% 30%,#123564,#06142A 70%);box-shadow:0 4px 18px rgba(6,37,82,.3)' }, bd); const mw = h('div', { style: 'position:absolute;left:-30px;top:30px' }, pn); const vb = [-330, -10, 1290, 640];\n    const mp = drawMap(mw, { w: 1100, vb, fill: () => '#1a3f6c', labels: true, lsz: 15, lblc: '#fff', lbls: 'rgba(3,10,24,.55)' });\n    h('div', { style: 'position:absolute;left:26px;top:20px;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:#7FB6E0;font-weight:700' }, pn, 'Hurricane Melissa, schematic track');\n    const sr = $('#stage').getBoundingClientRect(), pr = pn.getBoundingClientRect(), ssc = sr.width / 1920; const reg = [(pr.left - sr.left) / ssc, (pr.top - sr.top) / ssc, pr.width / ssc, pr.height / ssc]; Rain.region(reg); flashReg = reg;")
+s = rep(s, "const rp = h('div', { class: 'abs', style: 'left:1060px;top:0;width:700px' }, bd);", "const rp = h('div', { class: 'abs', style: 'left:1080px;top:0;width:660px' }, bd);")
+s = rep(s, "{ w: 680, h: 400, n: 12, xl: MON, y: [150, 350, 50], series: [{ name: '2025', color: C.c, vals: y25, w: 5, area: true }], m: { l: 56, r: 20, t: 30, b: 44 } }", "{ w: 620, h: 400, n: 12, xl: MON, y: [150, 350, 50], series: [{ name: '2025', color: C.c, vals: y25, w: 5, area: true }], m: { l: 56, r: 20, t: 30, b: 44 } }")
+s = rep(s, "{ class: 'abs btn', style: 'left:40px;top:640px' }", "{ class: 'abs btn', style: 'left:0;top:630px' }").replace("{ class: 'abs pill', style: 'left:190px;top:646px' }", "{ class: 'abs pill', style: 'left:150px;top:636px' }")
+s = rep(s, "color:var(--y);font-variant-numeric:tabular-nums;letter-spacing:-.02em", "color:var(--c);font-variant-numeric:tabular-nums;letter-spacing:-.02em")
+open('slides1.js', 'w', encoding='utf-8').write(s)
+c = open('core.js', encoding='utf-8').read()
+c = rep(c, "<div class=\"hd\"><div class=\"kick\">${d.kick}</div>", "<div class=\"hd\"><div class=\"kick\">${i === 0 ? d.kick : '2027 Sales Outlook | ' + d.kick}</div>")
+open('core.js', 'w', encoding='utf-8').write(c)
+b = open('build.py', encoding='utf-8').read()
+b = b.replace("<div class=\"brand\"><b>JPS</b> &nbsp;|&nbsp; 2027 sales outlook &nbsp;|&nbsp; Confidential</div>", "<img id=\"logo\" alt=\"JPS\" src=\"data:image/png;base64,{LOGO}\">")
+b = b.replace("<div id=\"foot\">Jamaica Public Service &nbsp;|&nbsp; Sales outlook 2027</div><div id=\"num\"></div></div>", "<div id=\"foot\"><span id=\"fnum\" style=\"font-weight:700\">1</span>Jamaica Public Service | 2027 Sales Outlook</div><div id=\"conf\">CONFIDENTIAL</div></div>")
+b = b.replace("D = rd('pres_data.json'); M = rd('map.json')", "D = rd('pres_data.json'); M = rd('map.json'); LOGO = rd('logo.b64')")
+open('build.py', 'w', encoding='utf-8').write(b)

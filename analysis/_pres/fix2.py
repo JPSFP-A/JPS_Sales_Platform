@@ -1,0 +1,22 @@
+import re
+def rep(s,a,b,cnt=1):
+    assert s.count(a)>=1, a[:80]
+    return s.replace(a,b) if cnt==0 else s.replace(a,b,cnt)
+t=open('slides2.js',encoding='utf-8').read()
+t=rep(t,"title: () => `Same total, <em>different mix</em>: RT50 is ${MN}33 GWh below the AOP, RT70 is +21 above`","title: () => `Same total, <em>different mix</em>: RT50 ${MN}33 GWh, RT70 +21 vs the AOP`")
+t=rep(t,"title: () => `A warm start to 2027 adds <em>${f1(drv('Weather'))} GWh</em>; a normal year takes it back out`","title: () => `A warm start adds <em>${f1(drv('Weather'))} GWh</em>; a normal year takes it back out`")
+t=rep(t,"style: 'left:0;top:750px;width:1740px;font-size:24px' }, bd, `<b>So what:</b> temperature is a small line, ${nf(wt / FY.y27 * 100, 1)}% of 2027. It matters for the first quarter, where the anomaly is largest, and it is the one driver we cannot influence.`","style: 'left:0;top:735px;width:1740px;font-size:23px' }, bd, `<b>So what:</b> temperature is ${nf(wt / FY.y27 * 100, 1)}% of 2027. It matters most in the first quarter, and it is the one driver we cannot influence.`")
+t=rep(t,"title: () => `Hotels add <em>${f1(sum(D.hotels.map(r => r.chg)))} GWh</em> in 2027 as rooms come back through the year`","title: () => `Hotels add <em>${f1(sum(D.hotels.map(r => r.chg)))} GWh</em> in 2027 as rooms come back`")
+t=rep(t,"title: () => `Ten customers step down <em>${f1(-defTotal)} GWh</em>, and Alcoa is three quarters of it`","title: () => `Ten customers step down <em>${f1(-defTotal)} GWh</em>; Alcoa is three quarters`")
+t=rep(t,"left:0;top:0;width:1150px;height:700px;padding:18px 26px' }, bd, '<h4>Billed sales by customer","left:0;top:0;width:1150px;height:660px;padding:14px 26px' }, bd, '<h4>Billed sales by customer")
+t=rep(t,"S('svg', { viewBox: '0 0 1100 610', width: 1100, height: 610 }, bx), x0 = 330, sc = 600 / 60, RH = 54;","S('svg', { viewBox: '0 0 1100 610', width: 1100, height: 610 }, bx), x0 = 330, sc = 600 / 60, RH = 52;")
+t=rep(t,"style: 'left:0;top:720px;width:1150px' }, bd, 'Basis for each customer","style: 'left:0;top:680px;width:1150px' }, bd, 'Basis for each customer")
+t=rep(t,"title: () => `Named risks total <em>${MN}${nf(-sum(RISKS.map(r => r[1])), 0)} GWh</em>, named upside <em>+${nf(OPPS[0][1] + OPPS[1][1], 0)} GWh</em>: small against the run rate`","title: () => `Named risks <em>${MN}${nf(-sum(RISKS.map(r => r[1])), 0)} GWh</em>, upside <em>+${nf(OPPS[0][1] + OPPS[1][1], 0)} GWh</em>: small next to the run rate`")
+t=rep(t,"const W = 1740, x0 = 880, sc = 380 / 20; const RH = 74;","const x0 = 880, sc = 380 / 20; const RH = 66;")
+t=rep(t,"left:0;top:0;width:1740px;height:690px;padding:14px 20px' }, bd); const svg = S('svg', { viewBox: `0 0 ${W - 40} 640`, width: W - 40, height: 640 }, card);","left:0;top:0;width:1740px;height:600px;padding:12px 20px' }, bd); const svg = S('svg', { viewBox: `0 0 ${W - 40} 570`, width: W - 40, height: 570 }, card);")
+t=rep(t,"y1: 40, y2: 610, stroke: v === 0","y1: 40, y2: 545, stroke: v === 0").replace("y: 632, 'text-anchor': 'middle', style: 'font-size:16px' }, svg, v === 0","y: 566, 'text-anchor': 'middle', style: 'font-size:16px' }, svg, v === 0")
+t=rep(t,"left:0;top:716px;width:1740px' }, bd, `<div class=\"kpi n\"","left:0;top:625px;width:1740px' }, bd, `<div class=\"kpi n\"")
+t=rep(t,"title: () => `The AOP sits inside the range; the <em>run rate</em> is a bigger swing than every named item together`","title: () => `The AOP sits inside the range; the <em>run rate</em> is the bigger swing`")
+t=rep(t,"style: 'left:0;top:760px;width:1740px' }, bd, 'Unweighted and not probabilities.","style: 'left:0;top:710px;width:1740px' }, bd, 'Unweighted and not probabilities.")
+t=rep(t,"title: () => `Keep the <em>3,439.5</em> total, re-cut the class mix, and watch four things monthly`","title: () => `Keep the <em>3,439.5</em> total, re-cut the mix, watch five things`")
+open('slides2.js','w',encoding='utf-8').write(t)
